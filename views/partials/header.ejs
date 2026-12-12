@@ -1,0 +1,36 @@
+<!-- for defining the common header for all pages -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- linking css style sheet -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- linking icon -->
+  <link rel="icon" href="/assets/logo_icon.svg" type="image/svg+xml">
+  <!-- here: the title of the page varies according to the current page -->
+  <title>HouseSplit | <%= title %></title>
+</head>
+<!-- here: page specific class name (from app.js) -->
+<body class="<%= bodyClass %>">
+  <!-- header section -->
+  <header>
+    <!-- nav bar -->
+    <nav>
+      <!-- mobile view -->
+      <ul class="mobile-nav">
+        <li class="close-btn"><a href="#"><img src="/assets/close_icon.svg" alt="close menu"></a></li>
+        <li><a href="/expenses">Expenses</a></li>
+        <li><a href="/charts">Charts</a></li>
+      </ul>
+      <!-- larger screens -->
+      <ul>
+        <li class="nav-link-home"><a href="/">HouseSplit</a></li>
+        <li class="hide-on-mobile"><a href="/expenses">Expenses</a></li>
+        <li class="hide-on-mobile"><a href="/charts">Charts</a></li>
+        <li class="menu-btn"><a href="#"><img src="/assets/menu_icon.svg" alt="hamburger menu"></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>

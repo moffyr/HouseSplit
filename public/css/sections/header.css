@@ -1,0 +1,90 @@
+/* Styling the Header */
+
+/* nav bar base styling */
+nav {
+  background-color: var(--primary-accent-color);
+  box-shadow: var(--secondary-accent-color)0px 3px 5px;
+  color: var(--color-white);
+  font-weight:400;
+}
+
+/* styling the navigation list */
+nav ul {
+  /* expanding the list width across the screen */
+  width:100%;
+  /* displaying the list items to the right and centering them vertically */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* styling the navigation list items */
+nav li {
+  height: 50px;
+}
+
+/* similarly: styling the navigation links */
+nav a {
+  height:100%;
+  padding: 0 30px;
+  display:flex;
+  align-items:center;
+}
+
+/* styling only the home link */
+.nav-link-home {
+  /* to structure the home link to be to the left */
+  margin-right: auto;
+  font-family: var(--accent-font-family);
+}
+
+/* default hiding hamburger menu: on larger screens */
+.menu-btn {
+  display:none;
+}
+
+/* adding hover effect to the links for user Valication */
+nav a:hover {
+  background-color: var(--secondary-accent-color);
+  transition: all 0.3s ease-in-out;
+}
+
+/* styling the mobile navigation: for when the menu button is clicked */
+.mobile-nav {
+  /* ensuring no other element is on top of it */
+  z-index:999;
+  /* default display set to none */
+  display: none;
+  /* arranging the items in a column */
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: start;
+  /* fixing it to the top right of the screen */
+  position: fixed;
+  top:0;
+  right:0;
+  height: 100vh;
+  width: 170px;
+  background-color: var(--primary-accent-color);
+}
+
+/* styling the mobile navigation items & links */
+.mobile-nav li, .mobile-nav a {
+  width: 100%;
+}
+
+/* media queries: for responsive design */
+
+/* showing hamberger menu on small screens */
+@media(max-width: 800px) {
+  .menu-btn {
+    display:block;
+  }
+}
+
+/* for small screens: adjusting the mobile navigations to occupy entire screen width*/
+@media(max-width: 400px) {
+  .mobile-nav {
+    width:100%;
+  }
+}

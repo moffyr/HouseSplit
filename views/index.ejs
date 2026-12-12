@@ -1,0 +1,44 @@
+<!-- for inserting the common header at the top -->
+<%- include('./partials/header') %>
+
+<!-- defining hero section -->
+<section class="hero">
+  <!-- hero image -->
+  <div class="hero-img">
+    <img src="/assets/logo_icon.svg" alt="HouseSplit hero icon">
+  </div>
+  <!-- hero text -->
+  <div class="hero-txt">
+    <h1>HouseSplit</h1>
+    <p>Track shared housemate expenses- with features to track split costs</p>
+    
+    <!-- buttons linking to the other pages -->
+    <div class="hero-btns">
+      <a href="/expenses">Manage Expenses</a>
+      <a href="/charts">View Spending Charts</a>
+    </div>
+  </div>
+</section>
+
+<!-- defining the summary section -->
+<section class="home-summary">
+  <!-- summary boxes (3 of them) -->
+   <!-- total spend -->
+  <div class="summary-box">
+    <h3>Total House Spend</h3>
+    <p>&euro;<%= summary.totalSpent%></p>
+  </div>
+  <!-- unsetteled expenses -->
+  <div class="summary-box">
+    <h3>Unsettled Shared Bills</h3>
+    <p>&euro;<%= summary.unsettledTotal %></p>
+  </div>
+  <!-- no of logged expense records -->
+  <div class="summary-box">
+    <h3>Logged Entries</h3>
+    <p><%= totalCount %> Bills</p>
+  </div>
+</section>
+
+<!-- for inserting the common footer-->
+<%- include('./partials/footer') %>

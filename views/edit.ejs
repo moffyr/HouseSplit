@@ -1,0 +1,56 @@
+<!-- for inserting the common header at the top -->
+<%- include('./partials/header') %>
+
+<!-- defining the edit expense form -->
+<section class="expenses-section">
+  <h2 class="section-title">Edit Expense Record</h2>
+
+  <!-- displaying client feedback -->
+  <div class="client-feedback" style="display: <%= errors.length > 0 ? 'block' : 'none' %>;">
+    <% errors.forEach(err => { %>
+      <p class="error-message"><%= err %></p>
+    <% }) %>
+  </div>
+
+  <!-- edit expense form -->
+  <form class="expense-form" action="/expenses/<%= expense._id %>/update" method="POST">
+    <input type="text" id="title" name="title" value="<%= expense.title %>" required>
+
+    <select id="category" name="category">
+      <% ['Rent', 'Electricity & Gas', 'Broadband & Bins', 'Groceries', 'Household'].forEach(cat => { %>
+        <option value="<%= cat %>" <%= expense.category === cat ? 'selected' : '' %>><%= cat %></option>
+      <% }) %>
+    </select>
+
+    <input type="number" id="amount" name="amount" step="0.01" min="0.01" value="<%= expense.amount %>" required>
+
+    <select id="paidBy" name="paidBy">
+      <% housemates.forEach(h => { %>
+        <option value="<%= h._id %>" <%= expense.paidBy.toString() === h._id.toString() ? 'selected' : '' %>><%= h.name %></option>
+      <% }) %>
+    </select>
+
+    <select id="splitType" name="splitType">
+      <option value="equal" <%= expense.splitType === 'equal' ? 'selected' : '' %>>Equal Split Across Housemates</option>
+      <option value="personal" <%= expense.splitType === 'personal' ? 'selected' : '' %>>Personal (No Split)</option>
+    </select>
+
+    <select id="paymentMethod" name="paymentMethod">
+      <% ['Revolut', 'Bank Transfer', 'Debit Card', 'Direct Debit', 'Cash'].forEach(pm => { %>
+        <option value="<%= pm %>" <%= expense.paymentMethod === pm ? 'selected' : '' %>><%= pm %></option>
+      <% }) %>
+    </select>
+
+    <input type="date" id="expenseDate" name="expenseDate" value="<%= expense.expenseDate %>" required>
+
+    <label class="checkbox-label">
+      <input type="checkbox" name="isSettled" <%= expense.isSettled ? 'checked' : '' %>> Settled by housemates
+    </label>
+
+    <button type="submit">Update Expense</button>
+    <a href="/expenses" class="btn-pill">Cancel</a>
+  </form>
+</section>
+
+<!-- for inserting the common footer-->
+<%- include('./partials/footer') %>

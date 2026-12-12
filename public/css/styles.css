@@ -1,0 +1,73 @@
+/* CSS style files( header, hero, page): import */
+@import url("sections/header.css");
+@import url("sections/hero.css");
+@import url("sections/page.css");
+
+/* Google Fonts: Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Gothic+Expanded+One&display=swap');
+
+/* Custom Styling Variables */
+:root {
+  /* font families */
+  --primary-font-family:'Inter', sans-serif;
+  --accent-font-family: 'Special Gothic Expanded One',monospace;
+
+  /* Color scheme */
+  --primary-accent-color: rgba(230, 119, 68, 1.00);
+  --secondary-accent-color: cornflowerblue;
+
+  /* standard base colors */
+  --color-white: white;
+  --color-black:black;
+  --color-grey:grey;
+  --color-cream: beige;
+}
+
+/* Global styles: Resetting */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+
+body {
+  min-height: 100vh; /* body = full viewport height */
+  background-color: var(--color-cream);
+  color: var(--color-black);
+  font-family: var(--primary-font-family);
+  /* for stacking direct childeren elements */
+  display: flex;
+  flex-direction: column;
+}
+
+/* making sure: footer is always pushed to the very bottom */
+main {
+  flex: 1;
+}
+
+/* resetting list style */
+li {
+  list-style: none;
+}
+
+/* resetting link style */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* base styling for footer */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+/* responsive design */
+@media(max-width: 800px) {
+  .hide-on-mobile {
+    display: none;
+  }
+}

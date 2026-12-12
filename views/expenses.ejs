@@ -1,0 +1,145 @@
+<!-- for inserting the common header at the top -->
+<%- include('./partials/header') %>
+
+<!-- defining expenses section -->
+<section class="expenses-section">
+  <h2 class="section-title">Housemate Balances &amp; Splits</h2>
+
+  <div class="balance-cards">
+    <% summary.balances.forEach(b => { %>
+      <div class="balance-card">
+        <strong><%= b.name %></strong>
+        <small><%= b.room %></small>
+        <p class="<%= b.net >= 0 ? 'owed-pos' : 'owed-neg' %>">
+          <%= b.net >= 0 ? `Owed +€${b.net.toFixed(2)}` : `Owes €${Math.abs(b.net).toFixed(2)}` %>
+        </p>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="transfer-banner">
+    <strong>Suggested Reimbursements:</strong>
+    <% if (summary.transfers.length === 0) { %>
+      <span>All housemates are currently settled up!</span>
+    <% } else { %>
+      <% summary.transfers.forEach((t, idx) => { %>
+        <span><strong><%= t.from %></strong> pays <strong><%= t.to %></strong> &euro;<%= t.amount %><%= idx < summary.transfers.length - 1 ? ' | ' : '' %></span>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <hr>
+  <h2 class="section-title">Log New Expense</h2>
+
+  <div class="client-feedback" style="display: <%= errors.length > 0 ? 'block' : 'none' %>;">
+    <% errors.forEach(err => { %>
+      <p class="error-message"><%= err %></p>
+    <% }) %>
+  </div>
+
+  <!-- defining the expense form -->
+  <form class="expense-form" action="/expenses" method="POST">
+    <input type="text" id="title" name="title" placeholder="Description (e.g. Aldi Weekly Shop)" value="<%= formData.title || '' %>" required>
+
+    <select id="category" name="category" required>
+      <% ['Groceries', 'Rent', 'Electricity & Gas', 'Broadband & Bins', 'Household'].forEach(cat => { %>
+        <option value="<%= cat %>" <%= formData.category === cat ? 'selected' : '' %>><%= cat %></option>
+      <% }) %>
+    </select>
+
+    <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="Total Amount (€)" value="<%= formData.amount || '' %>" required>
+
+    <select id="paidBy" name="paidBy" required>
+      <% housemates.forEach(h => { %>
+        <option value="<%= h._id %>" <%= formData.paidBy == h._id ? 'selected' : '' %>>Paid by: <%= h.name %></option>
+      <% }) %>
+    </select>
+
+    <select id="splitType" name="splitType">
+      <option value="equal" <%= formData.splitType !== 'personal' ? 'selected' : '' %>>Equal Split Across Housemates</option>
+      <option value="personal" <%= formData.splitType === 'personal' ? 'selected' : '' %>>Personal (No Split)</option>
+    </select>
+
+    <select id="paymentMethod" name="paymentMethod">
+      <% ['Revolut', 'Bank Transfer', 'Debit Card', 'Direct Debit', 'Cash'].forEach(pm => { %>
+        <option value="<%= pm %>" <%= formData.paymentMethod === pm ? 'selected' : '' %>><%= pm %></option>
+      <% }) %>
+    </select>
+
+    <input type="date" id="expenseDate" name="expenseDate" value="<%= formData.expenseDate || '2026-12-12' %>" required>
+
+    <label class="checkbox-label">
+      <input type="checkbox" name="isSettled" <%= formData.isSettled === 'on' ? 'checked' : '' %>> Already settled
+    </label>
+
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <hr>
+  <h2 class="section-title">Expense Ledger (<%= expenses.length %>)</h2>
+
+  <form class="filter-bar" method="GET" action="/expenses">
+    <input type="text" name="search" placeholder="Search expense..." value="<%= filters.search %>">
+    <select name="category" onchange="this.form.submit()">
+      <% ['All', 'Rent', 'Electricity & Gas', 'Broadband & Bins', 'Groceries', 'Household'].forEach(cat => { %>
+        <option value="<%= cat %>" <%= filters.category === cat ? 'selected' : '' %>><%= cat %></option>
+      <% }) %>
+    </select>
+    <select name="status" onchange="this.form.submit()">
+      <% ['All', 'Unsettled', 'Settled'].forEach(st => { %>
+        <option value="<%= st %>" <%= filters.status === st ? 'selected' : '' %>><%= st %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Filter</button>
+    <a href="/expenses" class="btn-pill">Reset</a>
+  </form>
+
+  <!-- defining the table container -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Paid By</th>
+          <th>Method</th>
+          <th>Total</th>
+          <th>Each Share</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (expenses.length === 0) { %>
+          <tr>
+            <td colspan="9" style="text-align:center;">No expenses found for this filter.</td>
+          </tr>
+        <% } %>
+        <% expenses.forEach(item => { %>
+          <tr>
+            <td><%= item.expenseDate %></td>
+            <td><strong><%= item.title %></strong></td>
+            <td><%= item.category %></td>
+            <td><%= item.paidBy ? item.paidBy.name : 'Unknown' %></td>
+            <td><%= item.paymentMethod %></td>
+            <td>&euro;<%= item.amount.toFixed(2) %></td>
+            <td><%= item.splitType === 'equal' ? '€' + (item.amount / housemateCount).toFixed(2) : 'Personal' %></td>
+            <td>
+              <button type="button" class="status-pill <%= item.isSettled ? 'settled' : 'unsettled' %>" data-id="<%= item._id %>">
+                <%= item.isSettled ? 'Settled' : 'Unsettled' %>
+              </button>
+            </td>
+            <td>
+              <a href="/expenses/<%= item._id %>/edit" class="btn-pill btn-small">Edit</a>
+              <button type="button" class="btn-delete" data-doc="<%= item._id %>">Delete</button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- for inserting the common footer-->
+<%- include('./partials/footer') %>

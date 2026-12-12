@@ -1,0 +1,42 @@
+<!-- for inserting the common header at the top -->
+<%- include('./partials/header') %>
+
+<!-- defining the charts section -->
+<section class="charts-section">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <h2 class="section-title">Spending Data Visualisation</h2>
+    <select id="datasetToggle" style="padding:0.5rem 1rem; border-radius:60px; border:none;">
+      <option value="all">All Recorded Expenses</option>
+      <option value="unsettled">Unsettled Bills Only</option>
+    </select>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Spending by Category (&euro;)</h3>
+      <div class="canvas-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Total Paid by Housemate (&euro;)</h3>
+      <div class="canvas-wrap">
+        <canvas id="housemateChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card wide">
+      <h3>Monthly Total Spend vs. Non-Rent Bills &amp; Groceries (&euro;)</h3>
+      <div class="canvas-wrap">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="chart-data-json" type="application/json"><%- chartDataJSON %></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- for inserting the common footer-->
+<%- include('./partials/footer') %>
